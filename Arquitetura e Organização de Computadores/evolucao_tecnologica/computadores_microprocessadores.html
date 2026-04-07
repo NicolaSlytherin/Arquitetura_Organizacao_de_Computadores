@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabarito — Evolução dos Microprocessadores</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0b;
+    --surface: #1a1814;
+    --surface2: #221f1a;
+    --border: #2e2a22;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --highlight: #f5e04a;
+    --highlight-text: #1a1200;
+    --text: #e8e0d0;
+    --text-muted: #8a7f6e;
+    --correct: #4caf82;
+    --accent: #c9a84c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 32px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 40px;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .header-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  h1 span {
+    color: var(--gold);
+  }
+
+  .header-sub {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+
+  .decorative-line {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  /* Section headers */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    margin-top: 64px;
+  }
+
+  .section-header:first-of-type {
+    margin-top: 0;
+  }
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.obj { background: rgba(201, 168, 76, 0.15); border: 1px solid var(--gold); }
+  .section-icon.disc { background: rgba(76, 175, 130, 0.12); border: 1px solid var(--correct); }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* Question cards */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .question-card:hover {
+    border-color: rgba(201, 168, 76, 0.3);
+  }
+
+  .question-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  /* Options list */
+  .options {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .options li {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.93rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.15s;
+  }
+
+  .options li .letter {
+    font-weight: 600;
+    font-size: 0.85rem;
+    min-width: 18px;
+    color: var(--text-muted);
+  }
+
+  /* Correct answer highlight */
+  .options li.correct {
+    background: var(--highlight);
+    border-color: var(--highlight);
+    color: var(--highlight-text);
+    font-weight: 600;
+  }
+
+  .options li.correct .letter {
+    color: var(--highlight-text);
+  }
+
+  .options li.correct::after {
+    content: '✓';
+    margin-left: auto;
+    font-size: 1rem;
+    color: var(--highlight-text);
+    opacity: 0.7;
+  }
+
+  /* Discursive answers */
+  .answer-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--correct);
+    margin-bottom: 10px;
+    margin-top: 18px;
+  }
+
+  .answer-text {
+    font-size: 0.97rem;
+    color: var(--text);
+    line-height: 1.85;
+    padding-left: 16px;
+    border-left: 2px solid rgba(76, 175, 130, 0.4);
+  }
+
+  .answer-text p + p {
+    margin-top: 12px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin-top: 10px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--correct));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 12px 0 12px 20px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+
+  .timeline-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .timeline-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  /* More exercises badge */
+  .more-badge {
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 20px 28px;
+    margin-top: 48px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-style: italic;
+  }
+
+  .more-badge strong {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  @media (max-width: 600px) {
+    .wrapper { padding: 36px 20px 60px; }
+    .question-card { padding: 20px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="header-label">Gabarito Completo</div>
+    <h1>Evolução dos <span>Microprocessadores</span></h1>
+    <p class="header-sub">Questões objetivas e discursivas — respostas detalhadas</p>
+    <div class="decorative-line"></div>
+  </header>
+
+  <!-- SECTION: OBJETIVAS -->
+  <div class="section-header">
+    <div class="section-icon obj">🟢</div>
+    <h2>Questões Objetivas</h2>
+  </div>
+
+  <!-- Q1 -->
+  <div class="question-card">
+    <div class="question-number">Questão 01</div>
+    <div class="question-text">O primeiro microprocessador comercial foi o:</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> Intel 8086</li>
+      <li><span class="letter">b)</span> Motorola 68000</li>
+      <li class="correct"><span class="letter">c)</span> Intel 4004</li>
+      <li><span class="letter">d)</span> MOS 6502</li>
+    </ul>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card">
+    <div class="question-number">Questão 02</div>
+    <div class="question-text">O Intel 4004 foi lançado no ano de:</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> 1965</li>
+      <li class="correct"><span class="letter">b)</span> 1971</li>
+      <li><span class="letter">c)</span> 1978</li>
+      <li><span class="letter">d)</span> 1981</li>
+    </ul>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card">
+    <div class="question-number">Questão 03</div>
+    <div class="question-text">O microprocessador utilizado no Apple I foi o:</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> Intel 8080</li>
+      <li><span class="letter">b)</span> Intel 8086</li>
+      <li class="correct"><span class="letter">c)</span> MOS 6502</li>
+      <li><span class="letter">d)</span> Motorola 68040</li>
+    </ul>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card">
+    <div class="question-number">Questão 04</div>
+    <div class="question-text">O Apple I foi criado por:</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> Bill Gates e Paul Allen</li>
+      <li class="correct"><span class="letter">b)</span> Steve Jobs e Steve Wozniak</li>
+      <li><span class="letter">c)</span> Gordon Moore e Robert Noyce</li>
+      <li><span class="letter">d)</span> Alan Turing e John von Neumann</li>
+    </ul>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card">
+    <div class="question-number">Questão 05</div>
+    <div class="question-text">O computador que consolidou o padrão x86 foi o:</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> Apple II</li>
+      <li><span class="letter">b)</span> Macintosh</li>
+      <li class="correct"><span class="letter">c)</span> IBM PC</li>
+      <li><span class="letter">d)</span> Commodore 64</li>
+    </ul>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card">
+    <div class="question-number">Questão 06</div>
+    <div class="question-text">O Apple Macintosh (1984) utilizava qual microprocessador?</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> Intel 4004</li>
+      <li><span class="letter">b)</span> Intel 8086</li>
+      <li class="correct"><span class="letter">c)</span> Motorola 68000</li>
+      <li><span class="letter">d)</span> MOS 6502</li>
+    </ul>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card">
+    <div class="question-number">Questão 07</div>
+    <div class="question-text">A arquitetura ARM passou a ser utilizada pela Apple oficialmente em:</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> 1990</li>
+      <li><span class="letter">b)</span> 2000</li>
+      <li><span class="letter">c)</span> 2006</li>
+      <li class="correct"><span class="letter">d)</span> 2020</li>
+    </ul>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card">
+    <div class="question-number">Questão 08</div>
+    <div class="question-text">O primeiro chip da linha Apple Silicon foi o:</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> A10</li>
+      <li class="correct"><span class="letter">b)</span> M1</li>
+      <li><span class="letter">c)</span> PowerPC</li>
+      <li><span class="letter">d)</span> Pentium</li>
+    </ul>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-card">
+    <div class="question-number">Questão 09</div>
+    <div class="question-text">A Lei de Moore afirma que:</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> O preço dos computadores dobra a cada ano</li>
+      <li><span class="letter">b)</span> O tamanho dos chips aumenta constantemente</li>
+      <li class="correct"><span class="letter">c)</span> O número de transistores dobra aproximadamente a cada dois anos</li>
+      <li><span class="letter">d)</span> A velocidade da internet dobra anualmente</li>
+    </ul>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-card">
+    <div class="question-number">Questão 10</div>
+    <div class="question-text">O Apple II foi importante porque:</div>
+    <ul class="options">
+      <li><span class="letter">a)</span> Foi o primeiro computador com válvulas</li>
+      <li class="correct"><span class="letter">b)</span> Popularizou o computador pessoal</li>
+      <li><span class="letter">c)</span> Introduziu o microprocessador 64 bits</li>
+      <li><span class="letter">d)</span> Criou a internet</li>
+    </ul>
+  </div>
+
+  <!-- SECTION: DISCURSIVAS -->
+  <div class="section-header">
+    <div class="section-icon disc">🟡</div>
+    <h2>Questões Discursivas</h2>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-card">
+    <div class="question-number">Questão 11</div>
+    <div class="question-text">Explique o que é um microprocessador.</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <p>Um microprocessador é um circuito integrado que concentra em um único chip todas as funções de uma Unidade Central de Processamento (CPU): buscar, decodificar e executar instruções, realizar operações aritméticas e lógicas, e controlar o fluxo de dados entre os demais componentes do sistema.</p>
+      <p>Antes de sua criação, as funções de processamento eram distribuídas entre vários circuitos separados, ocupando muito espaço e consumindo muita energia. O microprocessador reuniu tudo isso em um componente minúsculo, tornando viável a construção de computadores pessoais compactos e acessíveis.</p>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-card">
+    <div class="question-number">Questão 12</div>
+    <div class="question-text">Descreva a importância do Intel 4004 na história da computação.</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <p>Lançado em 1971, o Intel 4004 foi o primeiro microprocessador comercial da história. Com arquitetura de 4 bits, ele reuniu em um único chip cerca de 2.300 transistores — uma façanha tecnológica para a época. Originalmente projetado para calculadoras da empresa japonesa Busicom, o 4004 demonstrou que era possível colocar uma CPU inteira em um único componente.</p>
+      <p>Sua importância histórica é enorme: abriu caminho para toda a indústria de computação pessoal, estabeleceu a Intel como referência em processadores e iniciou a corrida pelo aumento da capacidade de processamento que perdura até hoje. Sem o 4004, dificilmente teríamos chegado tão rapidamente aos PCs, smartphones e demais dispositivos modernos.</p>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question-card">
+    <div class="question-number">Questão 13</div>
+    <div class="question-text">Explique como o Apple II contribuiu para a popularização dos computadores pessoais.</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <p>Lançado em 1977, o Apple II foi um dos primeiros computadores pessoais a chegar ao mercado já montado e pronto para uso, diferentemente dos kits que exigiam montagem técnica. Ele possuía teclado integrado, saída para monitores coloridos, slots de expansão e compatibilidade com a planilha eletrônica VisiCalc — o primeiro aplicativo "matador" da história do PC.</p>
+      <p>Essa combinação de facilidade de uso, design acessível e utilidade prática no ambiente profissional e doméstico atraiu um público muito além dos entusiastas de tecnologia. O Apple II vendeu milhões de unidades ao longo de uma década, estabelecendo o conceito de que computadores poderiam ser ferramentas cotidianas para pessoas comuns.</p>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question-card">
+    <div class="question-number">Questão 14</div>
+    <div class="question-text">Compare a arquitetura x86 com a arquitetura ARM utilizada nos chips Apple Silicon.</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <p><strong style="color: var(--gold)">x86 (CISC):</strong> Desenvolvida pela Intel a partir do 8086 (1978), é uma arquitetura CISC (Complex Instruction Set Computing). Possui um conjunto extenso de instruções complexas, o que oferece grande poder de processamento bruto, mas também consome mais energia e gera mais calor. É o padrão dominante em PCs e servidores há décadas.</p>
+      <p><strong style="color: var(--correct)">ARM (RISC):</strong> Baseada na filosofia RISC (Reduced Instruction Set Computing), com instruções mais simples e eficientes. Historicamente dominante em dispositivos móveis por seu baixíssimo consumo energético, a ARM ganhou o ambiente desktop e profissional com os chips Apple Silicon (M1, M2, M3, M4). Esses chips integram CPU, GPU, memória e outros componentes num único SoC (System on a Chip), resultando em altíssima eficiência energética com desempenho competitivo ou superior ao x86 em diversas tarefas.</p>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="question-card">
+    <div class="question-number">Questão 15</div>
+    <div class="question-text">Explique o impacto do IBM PC no mercado mundial.</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <p>Lançado em 1981, o IBM PC não apenas criou um novo produto — ele definiu um padrão de mercado que dura até hoje. A IBM optou por uma arquitetura aberta, utilizando componentes de terceiros (processador Intel 8088 e sistema operacional MS-DOS da Microsoft), o que permitiu que outros fabricantes criassem máquinas compatíveis — os chamados "clones".</p>
+      <p>O resultado foi uma explosão de fabricantes produzindo PCs compatíveis com IBM, o que reduziu drasticamente os preços e democratizou o acesso à tecnologia. A arquitetura x86 tornou-se o padrão universal para computadores pessoais, e empresas como Compaq, Dell e HP construíram impérios sobre esse modelo. Indiretamente, o IBM PC foi também o grande motor do crescimento da Microsoft, que licenciou o MS-DOS para todos esses fabricantes.</p>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="question-card">
+    <div class="question-number">Questão 16</div>
+    <div class="question-text">Descreva a importância do Apple Macintosh para a evolução da interface gráfica.</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <p>Lançado em 1984, o Macintosh foi o primeiro computador pessoal de sucesso comercial a popularizar a Interface Gráfica do Usuário (GUI), com janelas, ícones, menus e mouse — conceitos desenvolvidos originalmente no Xerox PARC. Enquanto os PCs da época ainda operavam via linha de comando (DOS), o Mac oferecia uma experiência visual intuitiva, acessível a qualquer pessoa.</p>
+      <p>Esse modelo influenciou profundamente toda a indústria: poucos anos depois, a Microsoft lançaria o Windows adotando princípios similares. A ideia de que o computador deveria ser amigável e visualmente orientado — e não exclusivo para técnicos — moldou décadas de desenvolvimento de software e design de interface, levando diretamente à experiência que temos hoje em sistemas operacionais, smartphones e tablets.</p>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="question-card">
+    <div class="question-number">Questão 17</div>
+    <div class="question-text">Analise a decisão da Apple de migrar para chips próprios (M1).</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <p>Em 2020, a Apple anunciou a transição de processadores Intel x86 para seus próprios chips baseados em ARM, batizados de Apple Silicon. Essa decisão foi motivada por múltiplos fatores estratégicos e técnicos: limitações no roadmap de inovação da Intel, consumo energético elevado dos chips x86 que prejudicava a autonomia dos notebooks, e o acúmulo de experiência da Apple no desenvolvimento de chips ARM para iPhone e iPad (série A).</p>
+      <p>Os resultados foram expressivos: o chip M1 apresentou desempenho por watt muito superior aos concorrentes Intel, com menor consumo de energia e geração de calor. A integração de CPU, GPU, Neural Engine e memória unificada num único SoC trouxe ganhos de eficiência notáveis. A decisão reforçou a independência tecnológica da Apple, reduziu sua dependência de fornecedores externos e estabeleceu um novo padrão de desempenho para notebooks e desktops.</p>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="question-card">
+    <div class="question-number">Questão 18</div>
+    <div class="question-text">Relacione a evolução dos microprocessadores com o surgimento dos smartphones.</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <p>Os smartphones são, em essência, computadores de bolso — e sua existência só foi possível graças a décadas de evolução nos microprocessadores. A Lei de Moore garantiu que a capacidade de processamento dobrasse regularmente enquanto o tamanho e o custo caíam. Isso permitiu que chips poderosos coubessem em dispositivos minúsculos.</p>
+      <p>A arquitetura ARM, pela sua eficiência energética, tornou-se o coração dos chips móveis. O iPhone (2007) e o Android inauguram a era dos smartphones modernos, utilizando SoCs (como o Apple A-series e os Qualcomm Snapdragon) que integram CPU, GPU, modem e outros componentes em um único chip. O desenvolvimento contínuo desses processadores permitiu recursos como reconhecimento facial, realidade aumentada, câmeras computacionais e inteligência artificial no dispositivo — tudo diretamente herdado da evolução iniciada com o Intel 4004 em 1971.</p>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="question-card">
+    <div class="question-number">Questão 19</div>
+    <div class="question-text">Explique como a Lei de Moore influenciou o desenvolvimento tecnológico nas últimas décadas.</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <p>Formulada por Gordon Moore em 1965, a Lei de Moore observou que o número de transistores em um chip dobrava aproximadamente a cada dois anos, com custo proporcional caindo pela metade. Essa observação tornou-se uma profecia auto-realizável: toda a indústria de semicondutores a adotou como meta de planejamento, investindo massivamente em pesquisa e fabricação para cumpri-la.</p>
+      <p>As consequências práticas foram enormes: computadores que nos anos 1970 ocupavam salas inteiras passaram a caber no bolso; aplicações que exigiam supercomputadores tornaram-se executáveis em laptops. A Lei de Moore impulsionou a criação de toda a economia digital — internet, smartphones, streaming, inteligência artificial, computação em nuvem. Nas últimas décadas, porém, os limites físicos dos transistores em escala atômica desafiaram a continuidade da lei, levando a novas abordagens como computação quântica e chips 3D para sustentar o progresso.</p>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="question-card">
+    <div class="question-number">Questão 20</div>
+    <div class="question-text">Faça uma linha do tempo resumida da evolução: Intel 4004 → Apple I → IBM PC → Macintosh → Apple Silicon.</div>
+    <div class="answer-label">Resposta</div>
+    <div class="answer-text">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-year">1971</div>
+          <div class="timeline-title">Intel 4004</div>
+          <div class="timeline-desc">Primeiro microprocessador comercial de 4 bits com 2.300 transistores. Provou que uma CPU inteira podia caber em um chip, dando início à era dos microprocessadores.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1976</div>
+          <div class="timeline-title">Apple I</div>
+          <div class="timeline-desc">Criado por Wozniak e Jobs, usava o MOS 6502. Foi um dos primeiros computadores pessoais comercializados, vendido em kit. Marco do empreendedorismo em Silicon Valley.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1977</div>
+          <div class="timeline-title">Apple II</div>
+          <div class="timeline-desc">Versão completa e acessível, popularizou o conceito de computador pessoal para usuários domésticos e comerciais com o VisiCalc.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1981</div>
+          <div class="timeline-title">IBM PC</div>
+          <div class="timeline-desc">Estabeleceu o padrão x86 (Intel 8088 + MS-DOS). A arquitetura aberta gerou os "clones" e dominou o mercado corporativo e doméstico por décadas.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">1984</div>
+          <div class="timeline-title">Apple Macintosh</div>
+          <div class="timeline-desc">Primeiro PC de sucesso com interface gráfica (GUI) e mouse. Usou o Motorola 68000 e redefiniu o conceito de usabilidade em computadores.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">2020</div>
+          <div class="timeline-title">Apple Silicon (M1)</div>
+          <div class="timeline-desc">Transição da Apple para chips ARM próprios. O M1 uniu CPU, GPU e Neural Engine num único SoC de altíssima eficiência, inaugurando uma nova era no desempenho de computadores pessoais.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="more-badge">
+    📎 <strong>Espaço reservado para novos exercícios.</strong> Envie as próximas questões para que sejam adicionadas a este gabarito.
+  </div>
+
+  <footer>
+    Gabarito gerado com respostas detalhadas — Evolução dos Microprocessadores
+  </footer>
+
+</div>
+</body>
+</html>

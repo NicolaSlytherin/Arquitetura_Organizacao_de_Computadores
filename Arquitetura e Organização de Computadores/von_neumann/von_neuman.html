@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação - Arquitetura de John von Neumann | Respostas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+            color: #1e2a3a;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            padding: 1.8rem 2rem 2.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1e3c2c, #2b5e3b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.35rem;
+        }
+
+        .sub {
+            color: #4b5563;
+            border-left: 4px solid #facc15;
+            padding-left: 1rem;
+            margin: 0.75rem 0 1.5rem 0;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #facc15;
+            display: inline-block;
+        }
+
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-item {
+            background: #fefce8;
+            border-radius: 18px;
+            padding: 0.7rem 1rem;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            transition: all 0.1s ease;
+            border: 1px solid #fde68a;
+        }
+
+        .q-num {
+            font-weight: 700;
+            background: #facc15;
+            color: #1e293b;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-right: 0.3rem;
+            flex-shrink: 0;
+        }
+
+        .q-text {
+            font-weight: 500;
+            color: #2d3e2b;
+            background: transparent;
+            margin-right: 0.75rem;
+        }
+
+        .answer-highlight {
+            background-color: #facc15;
+            color: #1e1b0c;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 24px;
+            display: inline-block;
+            font-size: 0.9rem;
+            letter-spacing: 0.2px;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+        }
+
+        .essay-section, .applied-section {
+            margin-top: 2rem;
+        }
+
+        .essay-card, .applied-card {
+            background: #f9fafb;
+            border-left: 6px solid #facc15;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 18px;
+            transition: 0.05s linear;
+        }
+
+        .essay-title, .applied-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #0f3b1f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            background: #facc15;
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1f2e1a;
+        }
+
+        .answer-text {
+            color: #1f2e1c;
+            line-height: 1.45;
+            margin-top: 0.5rem;
+            padding-left: 0.3rem;
+        }
+
+        .footnote {
+            margin-top: 2rem;
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #2c4b2c;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem 1.2rem;
+            }
+            .question-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🏛️ Arquitetura de John von Neumann</h1>
+    <div class="sub">✅ Respostas objetivas grifadas em amarelo + respostas completas (discursivas e aplicadas)</div>
+
+    <!-- PARTE I – OBJETIVAS (1-10) -->
+    <div class="section-title">🔹 Parte I – Questões Objetivas (1–10)</div>
+    <div class="question-list">
+        <div class="question-item"><span class="q-num">1</span><span class="q-text">Antes do conceito de programa armazenado, os computadores eram programados:</span> <span class="answer-highlight">b) Alterando conexões físicas e chaves</span></div>
+        <div class="question-item"><span class="q-num">2</span><span class="q-text">O principal diferencial da Arquitetura de Von Neumann é:</span> <span class="answer-highlight">c) Armazenamento conjunto de dados e instruções na mesma memória</span></div>
+        <div class="question-item"><span class="q-num">3</span><span class="q-text">A ULA (Unidade Lógica e Aritmética) é responsável por:</span> <span class="answer-highlight">b) Executar cálculos e operações lógicas</span></div>
+        <div class="question-item"><span class="q-num">4</span><span class="q-text">A Unidade de Controle (UC) tem como função principal:</span> <span class="answer-highlight">c) Interpretar instruções e coordenar a execução</span></div>
+        <div class="question-item"><span class="q-num">5</span><span class="q-text">Os registradores são:</span> <span class="answer-highlight">b) Pequenas memórias ultrarrápidas dentro da CPU</span></div>
+        <div class="question-item"><span class="q-num">6</span><span class="q-text">A memória principal (RAM) armazena:</span> <span class="answer-highlight">c) Dados e instruções</span></div>
+        <div class="question-item"><span class="q-num">7</span><span class="q-text">O barramento de dados é responsável por:</span> <span class="answer-highlight">b) Levar dados entre CPU, memória e I/O</span></div>
+        <div class="question-item"><span class="q-num">8</span><span class="q-text">O Gargalo de Von Neumann ocorre devido:</span> <span class="answer-highlight">b) À separação física entre CPU e memória</span></div>
+        <div class="question-item"><span class="q-num">9</span><span class="q-text">A memória cache foi criada para:</span> <span class="answer-highlight">c) Reduzir o impacto do gargalo entre CPU e memória</span></div>
+        <div class="question-item"><span class="q-num">10</span><span class="q-text">Um ataque que explora o fato de dados e instruções estarem na mesma memória pode:</span> <span class="answer-highlight">b) Executar código malicioso</span></div>
+    </div>
+
+    <!-- PARTE II – DISCURSIVAS (11-15) -->
+    <div class="section-title">📝 Parte II – Questões Discursivas (11–15)</div>
+    <div class="essay-section">
+        <div class="essay-card"><div class="essay-title"><span class="badge">11</span> Conceito de Programa Armazenado e sua importância histórica</div><div class="answer-text">O conceito de programa armazenado propõe que tanto os dados quanto as instruções do programa residam na mesma memória principal, permitindo que o computador leia e execute sequencialmente as instruções sem necessidade de religação física. Historicamente, isso revolucionou a computação: tornou os computadores flexíveis, reprogramáveis e de propósito geral, base para todos os computadores modernos (arquitetura de Von Neumann).</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">12</span> Quatro componentes principais da Arquitetura de Von Neumann</div><div class="answer-text">1) Unidade de Controle (UC): busca e decodifica instruções, coordenando a execução. 2) Unidade Lógica e Aritmética (ULA): realiza operações matemáticas e lógicas. 3) Memória principal (RAM): armazena dados e instruções. 4) Registradores: memórias rápidas internas da CPU. Além dos barramentos (dados, endereço e controle) que interconectam os componentes.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">13</span> Diferença entre ULA e Unidade de Controle</div><div class="answer-text">A ULA é responsável pela execução efetiva das operações (soma, subtração, AND, OR, etc.) sobre os dados. A Unidade de Controle gerencia o fluxo: busca instruções na memória, decodifica, envia sinais de controle para os demais componentes (incluindo a ULA) e determina a próxima instrução. Enquanto a UC "pensa" o que fazer, a ULA "faz" os cálculos.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">14</span> Gargalo de Von Neumann (explicação)</div><div class="answer-text">É a limitação de desempenho causada pelo barramento único entre CPU e memória, onde instruções e dados trafegam sequencialmente. Como a CPU é muito mais rápida que a memória, ela passa grande parte do tempo ociosa aguardando a chegada de instruções ou dados. Esse gargalo limita a taxa de transferência efetiva, sendo mitigado com caches e arquiteturas modernas.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">15</span> Por que a arquitetura original pode representar risco à segurança?</div><div class="answer-text">Como instruções e dados compartilham o mesmo espaço de memória, um atacante pode injetar código malicioso como se fosse dado (buffer overflow) e depois fazer a CPU executá-lo como instrução. Isso permite ataques como execução de código arbitrário, tomada de controle do sistema e exploração de vulnerabilidades. Medidas como NX-bit (páginas não executáveis) mitigam, mas o risco estrutural persiste.</div></div>
+    </div>
+
+    <!-- PARTE III – APLICADAS E REFLEXIVAS (16-20) -->
+    <div class="section-title">⚙️ Parte III – Questões Aplicadas e Reflexivas (16–20)</div>
+    <div class="applied-section">
+        <div class="applied-card"><div class="applied-title"><span class="badge">16</span> Como o cache melhora o desempenho de servidores Back-End</div><div class="answer-text">Servidores back-end processam grandes volumes de requisições repetitivas (consultas a banco, respostas HTTP). A cache (L1/L2/L3) armazena cópias de dados e instruções frequentemente acessados, reduzindo a latência de acesso à RAM. Em servidores, caches maiores e hierárquicas diminuem o gargalo de Von Neumann, aumentando a taxa de requisições por segundo (RPS) e reduzindo tempo de resposta.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">17</span> Relação da Arquitetura de Von Neumann com a execução de um programa em Java</div><div class="answer-text">O programa Java é compilado para bytecode, executado pela JVM (Máquina Virtual Java). A JVM, por sua vez, é um processo executado sobre a arquitetura Von Neumann do hardware: as instruções JVM são interpretadas ou compiladas (JIT) em código nativo que segue o modelo de programa armazenado — dados e instruções na mesma memória, com ULA, UC e registradores da CPU física manipulando o código da JVM.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">18</span> Ataque de injeção de código explorando programa armazenado</div><div class="answer-text">Em um ataque de buffer overflow, o atacante escreve dados maliciosos (shellcode) em uma região de memória (ex: array na pilha) que excede os limites, sobrescrevendo o endereço de retorno da função. Quando a função retorna, a CPU desvia a execução para o shellcode injetado, que agora está na memória como "dado", mas é executado como instrução. Isso só é possível porque dados e instruções coexistem na mesma memória.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">19</span> Comparação resumida: Von Neumann vs Harvard</div><div class="answer-text"><strong>Von Neumann:</strong> memória única para dados e instruções, barramento compartilhado → mais flexível, porém sofre gargalo e riscos de segurança. <strong>Harvard:</strong> memórias e barramentos separados → maior desempenho e segurança, mas menos flexível (não permite código auto-modificável facilmente). Processadores modernos usam Harvard modificada (caches separadas + memória principal unificada).</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">20</span> Confidencialidade e Integridade afetadas por vulnerabilidades estruturais</div><div class="answer-text">A <strong>confidencialidade</strong> pode ser violada por ataques Spectre/Meltdown (exploram execução especulativa para ler memória protegida). A <strong>integridade</strong> é afetada por ataques de injeção de código (dados corrompidos tornam-se instruções maliciosas). Além disso, a falta de separação hardware entre código e dados permite que um bug corrompa instruções, quebrando integridade do sistema. Mitigações (NX-bit, ASLR, caches protegidas) reduzem, mas não eliminam, os riscos estruturais.</div></div>
+    </div>
+
+    <div class="footnote">
+        🟡 Destaque amarelo → respostas corretas das questões objetivas (1 a 10)<br>
+        📘 As respostas discursivas e aplicadas aprofundam o funcionamento, gargalos, segurança e legado da Arquitetura de John von Neumann.
+    </div>
+</div>
+</body>
+</html>

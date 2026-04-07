@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação - Arquitetura Harvard | Respostas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+            color: #1e2a3a;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            padding: 1.8rem 2rem 2.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1e3c2c, #2b5e3b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.35rem;
+        }
+
+        .sub {
+            color: #4b5563;
+            border-left: 4px solid #facc15;
+            padding-left: 1rem;
+            margin: 0.75rem 0 1.5rem 0;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #facc15;
+            display: inline-block;
+        }
+
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-item {
+            background: #fefce8;
+            border-radius: 18px;
+            padding: 0.7rem 1rem;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            transition: all 0.1s ease;
+            border: 1px solid #fde68a;
+        }
+
+        .q-num {
+            font-weight: 700;
+            background: #facc15;
+            color: #1e293b;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-right: 0.3rem;
+            flex-shrink: 0;
+        }
+
+        .q-text {
+            font-weight: 500;
+            color: #2d3e2b;
+            background: transparent;
+            margin-right: 0.75rem;
+        }
+
+        .answer-highlight {
+            background-color: #facc15;
+            color: #1e1b0c;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 24px;
+            display: inline-block;
+            font-size: 0.9rem;
+            letter-spacing: 0.2px;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+        }
+
+        .essay-section, .applied-section {
+            margin-top: 2rem;
+        }
+
+        .essay-card, .applied-card {
+            background: #f9fafb;
+            border-left: 6px solid #facc15;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 18px;
+            transition: 0.05s linear;
+        }
+
+        .essay-title, .applied-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #0f3b1f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            background: #facc15;
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1f2e1a;
+        }
+
+        .answer-text {
+            color: #1f2e1c;
+            line-height: 1.45;
+            margin-top: 0.5rem;
+            padding-left: 0.3rem;
+        }
+
+        .footnote {
+            margin-top: 2rem;
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #2c4b2c;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem 1.2rem;
+            }
+            .question-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🏛️ Arquitetura Harvard</h1>
+    <div class="sub">✅ Respostas </div>
+
+    <!-- PARTE I – OBJETIVAS (1-10) -->
+    <div class="section-title">🔹 Parte I – Questões Objetivas (1–10)</div>
+    <div class="question-list">
+        <div class="question-item"><span class="q-num">1</span><span class="q-text">A principal característica da Arquitetura Harvard é:</span> <span class="answer-highlight">b) Separação entre memória de dados e memória de instruções</span></div>
+        <div class="question-item"><span class="q-num">2</span><span class="q-text">O nome da arquitetura Harvard tem origem no computador:</span> <span class="answer-highlight">c) Harvard Mark I</span></div>
+        <div class="question-item"><span class="q-num">3</span><span class="q-text">O Harvard Mark I foi desenvolvido sob liderança de:</span> <span class="answer-highlight">c) Howard Aiken</span></div>
+        <div class="question-item"><span class="q-num">4</span><span class="q-text">Na Arquitetura Harvard existem:</span> <span class="answer-highlight">a) Dois barramentos separados</span></div>
+        <div class="question-item"><span class="q-num">5</span><span class="q-text">Uma vantagem da separação de memórias é:</span> <span class="answer-highlight">b) Execução simultânea de busca de instruções e leitura de dados</span></div>
+        <div class="question-item"><span class="q-num">6</span><span class="q-text">A Arquitetura Harvard reduz qual problema clássico?</span> <span class="answer-highlight">b) Gargalo de Von Neumann</span></div>
+        <div class="question-item"><span class="q-num">7</span><span class="q-text">A Arquitetura Harvard é muito comum em:</span> <span class="answer-highlight">b) Microcontroladores</span></div>
+        <div class="question-item"><span class="q-num">8</span><span class="q-text">Em termos de segurança, a separação de memória:</span> <span class="answer-highlight">c) Dificulta injeção de código</span></div>
+        <div class="question-item"><span class="q-num">9</span><span class="q-text">A Arquitetura Harvard Modificada combina:</span> <span class="answer-highlight">c) Separação parcial com memória principal compartilhada</span></div>
+        <div class="question-item"><span class="q-num">10</span><span class="q-text">Processadores modernos geralmente utilizam:</span> <span class="answer-highlight">c) Harvard Modificada</span></div>
+    </div>
+
+    <!-- PARTE II – DISCURSIVAS (11-15) -->
+    <div class="section-title">📝 Parte II – Questões Discursivas (11–15)</div>
+    <div class="essay-section">
+        <div class="essay-card"><div class="essay-title"><span class="badge">11</span> Por que a separação entre dados e instruções aumenta o desempenho?</div><div class="answer-text">Com barramentos físicos separados para memória de instruções e memória de dados, a CPU pode buscar a próxima instrução enquanto, simultaneamente, lê ou escreve dados de/para a memória de dados. Isso elimina a contenção do barramento único (gargalo de Von Neumann), permitindo paralelismo natural no ciclo de busca-execução e aumentando a vazão do processador.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">12</span> Diferença entre Arquitetura Harvard e Arquitetura de Von Neumann</div><div class="answer-text">Von Neumann utiliza um único barramento e um único espaço de endereçamento para instruções e dados (memória compartilhada). Harvard possui barramentos separados e espaços de memória distintos para instruções e dados. Consequência: Von Neumann é mais simples e flexível, mas sofre com gargalo; Harvard é mais rápida e segura, porém menos flexível para programas que se modificam.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">13</span> Papel dos barramentos na Arquitetura Harvard</div><div class="answer-text">Existem dois conjuntos independentes de barramentos: barramento de endereços/dados para memória de instruções e barramento de endereços/dados para memória de dados. Isso permite acessos concorrentes: enquanto o barramento de instruções busca o próximo código, o barramento de dados pode carregar operandos ou armazenar resultados, sem interferência.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">14</span> Por que a Arquitetura Harvard é comum em sistemas embarcados?</div><div class="answer-text">Sistemas embarcados (microcontroladores como PIC, AVR, ARM Cortex-M) exigem previsibilidade, baixo consumo e segurança. A separação evita que falhas de software corrompam o código em execução, e o acesso simultâneo acelera loops críticos. Além disso, permite usar memórias de tecnologias diferentes (Flash para código, SRAM para dados), otimizando custo e eficiência.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">15</span> Definição de Arquitetura Harvard Modificada e onde é utilizada</div><div class="answer-text">É uma variação que mantém barramentos separados para instruções e dados no nível da cache, mas compartilha a memória principal (unificada). Permite carregar dados e código no mesmo espaço, mas com caches separadas. Usada em processadores modernos (x86, ARM) com caches L1 de instrução e dados separadas, oferecendo desempenho próximo da Harvard sem perder a flexibilidade de Von Neumann.</div></div>
+    </div>
+
+    <!-- PARTE III – APLICADAS E REFLEXIVAS (16-20) -->
+    <div class="section-title">⚙️ Parte III – Questões Aplicadas e Reflexivas (16–20)</div>
+    <div class="applied-section">
+        <div class="applied-card"><div class="applied-title"><span class="badge">16</span> Contribuição da Arquitetura Harvard para a segurança da informação</div><div class="answer-text">A separação física impede ataques de injeção de código baseados em buffer overflow que escrevem na região de dados e tentam executar esse código como instrução, pois os barramentos são distintos e a memória de instruções é isolada (geralmente somente leitura ou protegida). Em Harvard pura, mesmo que o atacante corrompa dados, não consegue modificar o fluxo de execução, aumentando robustez contra exploits clássicos.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">17</span> Benefícios para microcontroladores industriais</div><div class="answer-text">Em CLPs, sensores inteligentes e controle de motores, a arquitetura garante que o firmware não seja corrompido por transientes ou bugs. Acesso concorrente permite amostragem rápida de sensores enquanto o código principal é executado. Além disso, possibilita pipeline de dois estágios (busca + execução) com latência determinística, essencial para controle em tempo real.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">18</span> Relação da Arquitetura Harvard com aplicações em IoT</div><div class="answer-text">Dispositivos IoT (ESP32, Arduino, ARM Cortex-M) usam Harvard modificada para equilibrar eficiência energética e desempenho. A separação reduz o consumo de energia porque acessos à memória Flash (código) e SRAM (dados) podem ocorrer simultaneamente sem colisões. Isso prolonga a vida da bateria e acelera protocolos de comunicação, essenciais em redes de sensores.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">19</span> Comparação do gargalo entre Harvard e Von Neumann</div><div class="answer-text">Na Von Neumann, o barramento único força a CPU a alternar ciclos de busca de instrução e acesso a dados, gerando o gargalo que limita a vazão. Na Harvard pura, não existe gargalo por barramento compartilhado — instrução e dados fluem em paralelo. Na prática, Harvard modificada reduz drasticamente o gargalo com caches separadas, embora a memória principal unificada ainda possa gerar contenção residual.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">20</span> Viabilidade da Arquitetura Harvard pura em computadores pessoais modernos</div><div class="answer-text">Não é viável completamente pura, porque PCs executam programas que precisam modificar código (JIT compilers, loaders dinâmicos, sistemas operativos com memória virtual compartilhada). Harvard pura impediria que dados fossem executados como código, inviabilizando técnicas modernas. Por isso, usamos Harvard modificada (caches L1 separadas + MMU com memória unificada), que captura vantagens de desempenho sem abrir mão da flexibilidade.</div></div>
+    </div>
+
+</div>
+</body>
+</html>

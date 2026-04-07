@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Exercícios - Representação da Informação e Aritmética Computacional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+            color: #1e2a3a;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            padding: 1.8rem 2rem 2.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1e3c2c, #2b5e3b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.35rem;
+        }
+
+        .sub {
+            color: #4b5563;
+            border-left: 4px solid #facc15;
+            padding-left: 1rem;
+            margin: 0.75rem 0 1.5rem 0;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #facc15;
+            display: inline-block;
+        }
+
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-item {
+            background: #fefce8;
+            border-radius: 18px;
+            padding: 0.7rem 1rem;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            transition: all 0.1s ease;
+            border: 1px solid #fde68a;
+        }
+
+        .q-num {
+            font-weight: 700;
+            background: #facc15;
+            color: #1e293b;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-right: 0.3rem;
+            flex-shrink: 0;
+        }
+
+        .q-text {
+            font-weight: 500;
+            color: #2d3e2b;
+            background: transparent;
+            margin-right: 0.75rem;
+            flex: 1;
+        }
+
+        .answer-highlight {
+            background-color: #facc15;
+            color: #1e1b0c;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 24px;
+            display: inline-block;
+            font-size: 0.9rem;
+            letter-spacing: 0.2px;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+        }
+
+        .footnote {
+            margin-top: 2rem;
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #2c4b2c;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem 1.2rem;
+            }
+            .question-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .answer-highlight {
+                margin-top: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Representação da Informação e Aritmética Computacional</h1>
+    <div class="sub">✅ Exercícios com respostas objetivas grifadas em amarelo (1 a 20)</div>
+
+    <div class="section-title">🔢 Lista de Exercícios</div>
+    <div class="question-list">
+        <!-- 1 -->
+        <div class="question-item">
+            <span class="q-num">1</span>
+            <span class="q-text">Qual é a menor unidade de informação em um computador?</span>
+            <span class="answer-highlight">b) Bit</span>
+        </div>
+        <!-- 2 -->
+        <div class="question-item">
+            <span class="q-num">2</span>
+            <span class="q-text">Um byte é composto por:</span>
+            <span class="answer-highlight">c) 8 bits</span>
+        </div>
+        <!-- 3 -->
+        <div class="question-item">
+            <span class="q-num">3</span>
+            <span class="q-text">O sistema numérico utilizado internamente pelos computadores é o:</span>
+            <span class="answer-highlight">d) Binário</span>
+        </div>
+        <!-- 4 -->
+        <div class="question-item">
+            <span class="q-num">4</span>
+            <span class="q-text">O Sistema Binário utiliza quais dígitos?</span>
+            <span class="answer-highlight">a) 0 e 1</span>
+        </div>
+        <!-- 5 -->
+        <div class="question-item">
+            <span class="q-num">5</span>
+            <span class="q-text">Qual das alternativas representa 1 Kilobyte?</span>
+            <span class="answer-highlight">c) 1024 bytes</span>
+        </div>
+        <!-- 6 -->
+        <div class="question-item">
+            <span class="q-num">6</span>
+            <span class="q-text">Qual padrão é utilizado para representar caracteres em computadores?</span>
+            <span class="answer-highlight">ASCII</span>
+        </div>
+        <!-- 7 -->
+        <div class="question-item">
+            <span class="q-num">7</span>
+            <span class="q-text">Qual componente do processador realiza operações matemáticas e lógicas?</span>
+            <span class="answer-highlight">Unidade Lógica e Aritmética (ALU)</span>
+        </div>
+        <!-- 8 -->
+        <div class="question-item">
+            <span class="q-num">8</span>
+            <span class="q-text">Qual componente contém a ALU?</span>
+            <span class="answer-highlight">Processador (CPU)</span>
+        </div>
+        <!-- 9 -->
+        <div class="question-item">
+            <span class="q-num">9</span>
+            <span class="q-text">Qual é o resultado da soma binária: 1 + 1</span>
+            <span class="answer-highlight">c) 10</span>
+        </div>
+        <!-- 10 -->
+        <div class="question-item">
+            <span class="q-num">10</span>
+            <span class="q-text">O número binário 1010 corresponde a qual valor decimal?</span>
+            <span class="answer-highlight">c) 10</span>
+        </div>
+        <!-- 11 -->
+        <div class="question-item">
+            <span class="q-num">11</span>
+            <span class="q-text">Qual sistema numérico utiliza 16 símbolos?</span>
+            <span class="answer-highlight">c) Hexadecimal</span>
+        </div>
+        <!-- 12 -->
+        <div class="question-item">
+            <span class="q-num">12</span>
+            <span class="q-text">O número hexadecimal A corresponde a qual número decimal?</span>
+            <span class="answer-highlight">c) 10</span>
+        </div>
+        <!-- 13 -->
+        <div class="question-item">
+            <span class="q-num">13</span>
+            <span class="q-text">A representação de números reais nos computadores geralmente segue o padrão:</span>
+            <span class="answer-highlight">IEEE 754</span>
+        </div>
+        <!-- 14 -->
+        <div class="question-item">
+            <span class="q-num">14</span>
+            <span class="q-text">Qual tipo de representação é usado para números com casas decimais?</span>
+            <span class="answer-highlight">Ponto flutuante</span>
+        </div>
+        <!-- 15 -->
+        <div class="question-item">
+            <span class="q-num">15</span>
+            <span class="q-text">Qual sistema numérico utiliza base 10?</span>
+            <span class="answer-highlight">b) Decimal</span>
+        </div>
+        <!-- 16 -->
+        <div class="question-item">
+            <span class="q-num">16</span>
+            <span class="q-text">A multiplicação e divisão em computadores são realizadas principalmente por:</span>
+            <span class="answer-highlight">c) Circuitos lógicos</span>
+        </div>
+        <!-- 17 -->
+        <div class="question-item">
+            <span class="q-num">17</span>
+            <span class="q-text">Qual dos seguintes é um exemplo de unidade de armazenamento?</span>
+            <span class="answer-highlight">b) Byte</span>
+        </div>
+        <!-- 18 -->
+        <div class="question-item">
+            <span class="q-num">18</span>
+            <span class="q-text">Qual representação permite números positivos e negativos?</span>
+            <span class="answer-highlight">a) Inteiros com sinal</span>
+        </div>
+        <!-- 19 -->
+        <div class="question-item">
+            <span class="q-num">19</span>
+            <span class="q-text">Qual padrão de codificação suporta praticamente todos os idiomas do mundo?</span>
+            <span class="answer-highlight">Unicode</span>
+        </div>
+        <!-- 20 -->
+        <div class="question-item">
+            <span class="q-num">20</span>
+            <span class="q-text">Qual é a principal função da representação da informação?</span>
+            <span class="answer-highlight">b) Armazenar dados em forma compreensível para o computador</span>
+        </div>
+    </div>
+
+    <div class="footnote">
+        🟡 Destaque amarelo → respostas corretas de todas as questões (1 a 20)<br>
+        📘 Os exercícios abordam bits, bytes, sistemas binário/decimal/hexadecimal, ASCII, Unicode, ALU, ponto flutuante e aritmética computacional.
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação - Transistores (2ª Geração) | Respostas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+            color: #1e2a3a;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            padding: 1.8rem 2rem 2.5rem;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1e3c2c, #2b5e3b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.35rem;
+        }
+
+        .sub {
+            color: #4b5563;
+            border-left: 4px solid #facc15;
+            padding-left: 1rem;
+            margin: 0.75rem 0 1.5rem 0;
+            font-weight: 400;
+        }
+
+        /* seção objetiva */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #facc15;
+            display: inline-block;
+        }
+
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-item {
+            background: #fefce8;
+            border-radius: 18px;
+            padding: 0.7rem 1rem;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            transition: all 0.1s ease;
+            border: 1px solid #fde68a;
+        }
+
+        .q-num {
+            font-weight: 700;
+            background: #facc15;
+            color: #1e293b;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-right: 0.3rem;
+            flex-shrink: 0;
+        }
+
+        .q-text {
+            font-weight: 500;
+            color: #2d3e2b;
+            background: transparent;
+            margin-right: 0.75rem;
+        }
+
+        .answer-highlight {
+            background-color: #facc15;  /* amarelo grifado */
+            color: #1e1b0c;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 24px;
+            display: inline-block;
+            font-size: 0.9rem;
+            letter-spacing: 0.2px;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+        }
+
+        .full-answer {
+            font-size: 0.95rem;
+            color: #2c3e2f;
+            background: #fff7e5;
+            border-radius: 20px;
+            padding: 0.2rem 0.6rem;
+        }
+
+        hr {
+            margin: 1.5rem 0;
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, #facc15, #e9eef3);
+        }
+
+        /* discursivas, aplicadas */
+        .essay-section, .applied-section {
+            margin-top: 2rem;
+        }
+
+        .essay-card, .applied-card {
+            background: #f9fafb;
+            border-left: 6px solid #facc15;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 18px;
+            transition: 0.05s linear;
+        }
+
+        .essay-title, .applied-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #0f3b1f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            background: #facc15;
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1f2e1a;
+        }
+
+        .answer-text {
+            color: #1f2e1c;
+            line-height: 1.45;
+            margin-top: 0.5rem;
+            padding-left: 0.3rem;
+        }
+
+        .footnote {
+            margin-top: 2rem;
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #2c4b2c;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem 1.2rem;
+            }
+            .question-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📘 Transistores · 2ª Geração da Computação</h1>
+    <div class="sub">Respostas</div>
+
+    <!-- PARTE I – OBJETIVAS (1-10) com destaque amarelo -->
+    <div class="section-title">🔹 Parte I – Questões Objetivas (1–10)</div>
+    <div class="question-list">
+        <div class="question-item"><span class="q-num">1</span><span class="q-text">O transistor marcou o início de qual geração da computação?</span> <span class="answer-highlight">b) Segunda geração</span></div>
+        <div class="question-item"><span class="q-num">2</span><span class="q-text">O transistor foi inventado em 1947 no:</span> <span class="answer-highlight">b) Bell Labs</span></div>
+        <div class="question-item"><span class="q-num">3</span><span class="q-text">Os inventores do transistor foram:</span> <span class="answer-highlight">b) John Bardeen, Walter Brattain e William Shockley</span></div>
+        <div class="question-item"><span class="q-num">4</span><span class="q-text">O transistor substituiu qual tecnologia?</span> <span class="answer-highlight">c) Válvulas termiônicas</span></div>
+        <div class="question-item"><span class="q-num">5</span><span class="q-text">Uma das principais vantagens do transistor em relação às válvulas é:</span> <span class="answer-highlight">c) Menor aquecimento</span></div>
+        <div class="question-item"><span class="q-num">6</span><span class="q-text">O IBM 1401 foi um exemplo de:</span> <span class="answer-highlight">c) Computador transistorizado</span></div>
+        <div class="question-item"><span class="q-num">7</span><span class="q-text">O transistor funciona principalmente como:</span> <span class="answer-highlight">b) Interruptor eletrônico</span></div>
+        <div class="question-item"><span class="q-num">8</span><span class="q-text">Uma consequência da adoção do transistor foi:</span> <span class="answer-highlight">c) Miniaturização dos equipamentos</span></div>
+        <div class="question-item"><span class="q-num">9</span><span class="q-text">Durante a Segunda Geração, surgiram linguagens como:</span> <span class="answer-highlight">c) COBOL e FORTRAN</span></div>
+        <div class="question-item"><span class="q-num">10</span><span class="q-text">O transistor permitiu principalmente:</span> <span class="answer-highlight">c) Redução de custo e aumento de eficiência</span></div>
+    </div>
+
+    <!-- PARTE II – DISCURSIVAS (11-15) -->
+    <div class="section-title">📝 Parte II – Questões Discursivas (11–15)</div>
+    <div class="essay-section">
+        <div class="essay-card"><div class="essay-title"><span class="badge">11</span> Funcionamento básico de um transistor</div><div class="answer-text">O transistor é um dispositivo semicondutor com três camadas (emissor, base e coletor). Através de uma pequena corrente ou tensão aplicada na base, controla-se uma corrente muito maior entre emissor e coletor. Funciona como chave eletrônica (liga/desliga) ou amplificador de sinais, sendo a base do chaveamento nos circuitos digitais.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">12</span> Principais diferenças entre válvulas e transistores</div><div class="answer-text">Válvulas termiônicas são grandes, consomem muita energia, aquecem excessivamente, têm vida útil curta e exigem alta tensão. Transistores são miniaturizados, consomem pouca energia, dissipam pouco calor, são mais confiáveis e duradouros. Além disso, transistores não precisam de aquecimento do filamento, permitindo computadores mais rápidos e compactos.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">13</span> Por que o transistor foi considerado revolucionário?</div><div class="answer-text">Foi revolucionário porque eliminou as limitações das válvulas: reduziu drasticamente o tamanho, o consumo de energia e o calor, aumentando a confiabilidade e velocidade. Isso tornou possível a criação de computadores menores, mais acessíveis e com maior poder de processamento, pavimentando o caminho para a eletrônica moderna e a miniaturização contínua.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">14</span> Impacto dos transistores na computação empresarial</div><div class="answer-text">Os transistores permitiram a produção de computadores como IBM 1401 e IBM 7090, confiáveis e compactos para escritórios. Empresas passaram a usar processamento de dados em larga escala (folhas de pagamento, inventários) com custos reduzidos e manutenção simplificada. Popularizou-se o uso empresarial da computação, antecipando os sistemas de gestão e automação comercial.</div></div>
+        <div class="essay-card"><div class="essay-title"><span class="badge">15</span> Características da Segunda Geração da Computação</div><div class="answer-text">Uso de transistores em vez de válvulas, memória de núcleo magnético, surgimento de linguagens de alto nível (COBOL, FORTRAN), sistemas de lote (batch), computadores menores e mais confiáveis. Redução significativa de consumo e calor, maior velocidade. Exemplos: IBM 1401, UNIVAC III. Foco comercial e científico se expandiu.</div></div>
+    </div>
+
+    <!-- PARTE III – APLICADAS E REFLEXIVAS (16-20) -->
+    <div class="section-title">⚙️ Parte III – Questões Aplicadas e Reflexivas (16–20)</div>
+    <div class="applied-section">
+        <div class="applied-card"><div class="applied-title"><span class="badge">16</span> Impacto energético: válvulas vs transistorizados</div><div class="answer-text">Computadores a válvulas (ex: ENIAC) consumiam dezenas a centenas de kW, geravam calor extremo e exigiam refrigeração robusta. Já os transistorizados consumiam cerca de 1/100 da energia, dissipando muito menos calor, permitindo operação contínua sem superaquecimento. Isso viabilizou ambientes comerciais e maior eficiência energética, reduzindo custos operacionais.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">17</span> Miniaturização e evolução tecnológica</div><div class="answer-text">A miniaturização possibilitada pelo transistor (substituindo válvulas volumosas) levou à criação de circuitos mais densos, depois aos circuitos integrados e microprocessadores. Computadores deixaram de ocupar salas inteiras para caber em mesas. A tendência de encolhimento contínuo abriu caminho para dispositivos portáteis, notebooks e wearables, acelerando a Lei de Moore.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">18</span> Relação transistores e avanço das linguagens de programação</div><div class="answer-text">Com transistores, os computadores se tornaram mais confiáveis e com maior memória, permitindo compiladores e interpretadores eficientes. Surgiram FORTRAN (científico) e COBOL (comercial), linguagens de alto nível que abstraíam hardware. Isso democratizou a programação, afastando-a do código de máquina e acelerando o desenvolvimento de software, algo inviável com as frágeis válvulas.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">19</span> Contribuição para os circuitos integrados</div><div class="answer-text">O transistor provou que componentes sólidos podiam substituir válvulas. A partir da técnica de planar e da fotolitografia, engenheiros conseguiram interconectar múltiplos transistores em uma única pastilha de silício — nascendo o circuito integrado (1958, Jack Kilby / Robert Noyce). Sem o transistor prévio e sua confiabilidade, os CIs jamais teriam evoluído rapidamente.</div></div>
+        <div class="applied-card"><div class="applied-title"><span class="badge">20</span> Importância histórica para dispositivos modernos</div><div class="answer-text">O transistor é a base de toda eletrônica digital: smartphones contêm bilhões de transistores em chips; IoT depende de sensores e microcontroladores de baixo consumo; servidores em nuvem usam CPUs com transistores nanométricos. Sem ele, não existiriam computadores pessoais, internet móvel nem inteligência artificial. Foi o gatilho para a era da informação.</div></div>
+    </div>
+
+    <!-- legenda visual simples (amarelo = resposta objetiva correta) -->
+    <div class="footnote">
+        🟡 Destaque amarelo → respostas corretas das questões objetivas (1 a 10)<br>
+        📘 As respostas discursivas e aplicadas trazem síntese conceitual alinhada à segunda geração da computação.
+    </div>
+</div>
+</body>
+</html>
